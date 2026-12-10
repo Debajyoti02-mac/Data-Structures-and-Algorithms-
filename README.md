@@ -21,6 +21,7 @@
 │  MODE     : Learn -> Implement -> Analyze
 │  ROUTINE  : 3 problems per study day
 │  PROGRESS : Problem 171 completed
+│  SOLUTIONS: 187 Python files across 15 topic folders
 │  STATUS   : ● ACTIVE
 └─────────────────────────────────────────────────
 ```
@@ -56,8 +57,9 @@ $ objective
 ## `03 / TECH STACK`
 
 ```text
-LANGUAGE         Python
+LANGUAGE         Python (>= 3.14, managed with uv)
 PRACTICE         DSA problems / LeetCode-style exercises
+SIDE NOTES       Rust basics (main.rs)
 VERSION CONTROL  Git
 REMOTE           GitHub
 ```
@@ -71,7 +73,8 @@ flowchart TD
     B --> C["Hash Maps"]
     C --> D["Two Pointers"]
     D --> E["Sliding Window"]
-    E --> F["Sorting"]
+    E --> P["Prefix & Suffix"]
+    P --> F["Sorting"]
     F --> G["Binary Search"]
     G --> H["Stack & Queue"]
     H --> I["Linked Lists"]
@@ -85,31 +88,32 @@ flowchart TD
     classDef learning fill:#151515,stroke:#f0ad4e,color:#f0ad4e,stroke-width:2px
     classDef upcoming fill:#080808,stroke:#555,color:#aaa
 
-    class A,B,C,D,E practiced
-    class F learning
-    class G,H,I,J,K,L,M,N upcoming
+    class A,B,C,D,E,P,F,G practiced
+    class H learning
+    class I,J,K,L,M,N upcoming
 ```
 
 ### Topic Progress
 
-| Topic | Status | Focus |
-|---|---|---|
-| Arrays | `PRACTICED` | Loops, conditions, array patterns |
-| Strings | `PRACTICED` | Character operations, substrings |
-| Hash Maps | `PRACTICED` | Frequency counting, lookup |
-| Two Pointers | `PRACTICED` | Pair finding, pointer movement |
-| Sliding Window | `PRACTICED` | Fixed and variable-size windows |
-| Sorting | `INTRODUCED` | Bubble, Selection, Insertion Sort |
-| Binary Search | `UPCOMING` | Search in sorted arrays |
-| Stack & Queue | `UPCOMING` | LIFO and FIFO |
-| Linked Lists | `UPCOMING` | Nodes, traversal, operations |
-| Trees & BST | `UPCOMING` | Traversal and tree operations |
-| Graphs | `UPCOMING` | Traversal and graph algorithms |
-| Recursion & Backtracking | `UPCOMING` | Recursive problem-solving |
-| Greedy | `UPCOMING` | Local optimal choices |
-| Dynamic Programming | `UPCOMING` | Overlapping subproblems |
+| Topic | Status | Focus | Folder |
+|---|---|---|---|
+| Arrays | `PRACTICED` | Runs, subarrays, second-largest, move zeroes | `array/`, `advance array/` |
+| Strings | `PRACTICED` | Frequency, palindromes, longest substring | `String/` |
+| Hash Maps | `PRACTICED` | Frequency counting, lookup, Two Sum | `mixing hash/` |
+| Two Pointers | `PRACTICED` | 3Sum, container with most water, rain water | `Two pointer/` |
+| Sliding Window | `PRACTICED` | Fixed and variable-size windows | `sliding_window/` |
+| Prefix & Suffix | `PRACTICED` | Running sum, pivot index, product except self | `Prefix & Suffix/` |
+| Sorting | `PRACTICED` | Bubble, Selection, Insertion, merging sorted arrays | `sorting/` |
+| Binary Search | `PRACTICED` | Rotated arrays, peak element, first/last position | `Binary search/`, `Practice Binary search/` |
+| Stack & Queue | `LEARNING` | Min stack, valid parentheses | `Stack/` |
+| Linked Lists | `UPCOMING` | Nodes, traversal, operations | - |
+| Trees & BST | `UPCOMING` | Traversal and tree operations | - |
+| Graphs | `UPCOMING` | Traversal and graph algorithms | - |
+| Recursion & Backtracking | `UPCOMING` | Recursive problem-solving | - |
+| Greedy | `UPCOMING` | Local optimal choices | - |
+| Dynamic Programming | `UPCOMING` | Overlapping subproblems | - |
 
-*Sorting has been introduced, but still requires practice and revision.*
+*Revision folders (`Practice problem/`, `practice folder/`, `practice of all.py/`, `EXTRA Problem solving ability/`) mix problems from several topics for review.*
 
 ## `05 / DAILY LOG`
 
@@ -126,7 +130,7 @@ Each study day follows a structured routine:
 | 2026-11-04 | 3 | Insertion Sort, Merge Two Sorted Arrays, Valid Anagram |
 | 2026-11-05 | 3 | Minimum Size Subarray Sum, Longest Subarray with Sum at Most K, Bubble Sort revision |
 
-### Latest Session: 2026-11-05
+### Latest Logged Session: 2026-11-05
 
 ```text
 ┌─ SESSION REPORT ─────────────────────────────────
@@ -151,23 +155,27 @@ Each study day follows a structured routine:
 ## `06 / REPOSITORY STRUCTURE`
 
 ```text
-DSA-Journey/
+Data-Structures-and-Algorithms-/
 │
-├── Arrays/
-├── Strings/
-├── Hashing/
-├── Two_Pointers/
-├── Sliding_Window/
-├── Sorting/
-├── Binary_Search/
-├── Stack_Queue/
-├── Linked_List/
-├── Trees/
-├── Graphs/
-├── Recursion_Backtracking/
-├── Greedy/
-├── Dynamic_Programming/
+├── array/                          20   array patterns and runs
+├── advance array/                   3   harder array problems
+├── String/                         31   frequency, palindromes, substrings
+├── mixing hash/                     8   hash map problems
+├── Two pointer/                    13   pair, triplet, and window problems
+├── sliding_window/                 12   fixed and variable windows
+├── Prefix & Suffix/                 7   running sums, product except self
+├── sorting/                         8   bubble, selection, insertion, merge
+├── Binary search/                  12   core binary search problems
+├── Practice Binary search/         10   binary search revision
+├── Stack/                           3   min stack, valid parentheses
 │
+├── Practice problem/               31   mixed revision
+├── practice folder/                 8   mixed revision
+├── practice of all.py/              7   mixed revision
+├── EXTRA Problem solving ability/  14   extra challenge problems
+│
+├── main.rs                              Rust basics practice
+├── pyproject.toml / uv.lock             Python project config (uv)
 └── README.md
 ```
 
@@ -221,7 +229,13 @@ DSA-Journey/
 [+] Focus on problem-solving, not just solved counts
 ```
 
-## `10 / GIT WORKFLOW`
+## `10 / RUN A SOLUTION`
+
+```bash
+python "String/Valid Palindrome.py"
+```
+
+## `11 / GIT WORKFLOW`
 
 ```bash
 git add .
@@ -233,11 +247,11 @@ Example:
 
 ```bash
 git add .
-git commit -m "solve: minimum size subarray sum"
+git commit -m "solve: valid parentheses"
 git push origin main
 ```
 
-## `11 / CURRENT MISSION`
+## `12 / CURRENT MISSION`
 
 ```text
 ┌─ MISSION ───────────────────────────────────────
@@ -247,13 +261,15 @@ git push origin main
 │
 │  CURRENT POSITION
 │  Problem 171 completed.
+│  Binary Search practiced; Stack started.
 │
 │  CURRENT FOCUS
-│  Strengthen Sliding Window and revise Sorting.
+│  Stack & Queue, with revision of Sliding Window,
+│  Sorting, and Binary Search.
 │
 │  NEXT MILESTONE
-│  Build a strong foundation before moving
-│  into Binary Search and new data structures.
+│  Finish Stack & Queue, then move into
+│  Linked Lists.
 │
 │  RULE
 │  Every problem improves reasoning, not just
