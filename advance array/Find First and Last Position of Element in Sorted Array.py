@@ -19,7 +19,6 @@ while left <= right :
         
         
 # for last the same just improving one 
-
 last = -1
 left = 0 
 right = len(nums)-1
