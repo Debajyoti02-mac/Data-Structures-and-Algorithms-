@@ -4,12 +4,12 @@ target = 7
 right = 0 
 left = 0 
 sum = 0 
-min_count = 0 
+min_count = float('inf')
 while right < len(nums):
     sum+=nums[right]
     
-    while sum >= right :
-        min_count = max(min_count,right-left+1)
+    while sum >= target :
+        min_count = min(min_count,right-left+1)
         sum-=nums[left]
         left+=1
     right+=1
